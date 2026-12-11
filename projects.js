@@ -17,7 +17,8 @@ const projects = {
   ppes: {
     title: 'PPES — Personal Protection and Exposure System',
     images: [
-      ['ppes-01', 'PPES worn across the chest on a strap, with a camera positioned below the wearer’s face.']
+      ['ppes-current', 'Current PPES wearable with tan leather trim, cream fabric and a chest harness.', 'Current prototype'],
+      ['ppes-01', 'PPES worn across the chest on a strap, with a camera positioned below the wearer’s face.', 'Earlier prototype']
     ]
   },
   tinyml: {
