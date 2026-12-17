@@ -16,12 +16,28 @@
   <title>Jason Reiber — Embedded Systems &amp; Edge AI</title>
   <link rel="stylesheet" href="styles.css?v=faire1">
   <script src="projects.js?v=faire1" defer></script>
+  <style>
+    #enginewhisperer { border-top: 1px solid #bbb; padding-top: 28px; }
+    #progress-title { font: 400 12px/1.5 "Courier New", monospace; margin: 0 0 32px; }
+    #enginewhisperer h3 { font: 500 24px/1.2 Arial, sans-serif; letter-spacing: -.025em; margin: 0; }
+    #enginewhisperer h4 { font-size: 12px; margin: 0 0 12px; }
+    #enginewhisperer a { font-size: 12px; }
+    #enginewhisperer .planned { width: 100%; }
+    @media (min-width:651px) and (max-width:850px) {
+      #enginewhisperer .description { grid-row: 1 / span 2; }
+    }
+    @media (max-width: 650px) {
+      header nav { column-gap: 12px; }
+      #enginewhisperer .planned { order: 3; }
+      #enginewhisperer dl { grid-template-columns: 30% 1fr; }
+    }
+  </style>
 </head>
 <body id="top">
   <a class="skip" href="#projects">Skip to projects</a>
   <header>
     <div><a class="name" href="./">Jason Reiber</a><p class="subtitle">Embedded Systems, Edge AI &amp; Hardware Prototyping</p></div>
-    <nav aria-label="Main"><a href="#projects">Projects</a><a href="https://github.com/Jreiber1029">GitHub</a><a href="https://www.linkedin.com/in/jason-reiber-997223199/">LinkedIn</a></nav>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="#enginewhisperer">Work in progress</a><a href="https://github.com/Jreiber1029">GitHub</a><a href="https://www.linkedin.com/in/jason-reiber-997223199/">LinkedIn</a></nav>
   </header>
   <main>
     <p class="intro">I build embedded AI devices for workplace safety and industrial maintenance. My experience in marine operations and engineering has shaped my interest in detecting equipment faults early and helping workers use AI while keeping control of their data.</p>
@@ -91,6 +107,30 @@
         
       </div>
     </article>
+    <section id="enginewhisperer" aria-labelledby="progress-title">
+      <h2 id="progress-title">Work in Progress</h2>
+      <article class="project">
+        <div class="details">
+          <h3>EngineWhisperer</h3>
+          <p class="type">Vibration monitoring for electric outboards</p>
+          <a href="https://www.hackster.io/JSONR/enginewhisperer-vibration-based-fault-and-damage-detection-301838">View project on Hackster ↗</a>
+        </div>
+        <div class="planned">
+          <h4>Planned system</h4>
+          <dl>
+            <dt>Hardware</dt><dd>Nordic nRF54LM20 DK · MEMS accelerometer</dd>
+            <dt>Firmware</dt><dd>nRF Connect SDK · Zephyr RTOS</dd>
+            <dt>Detection</dt><dd>On-device anomaly detection with TinyML</dd>
+            <dt>Dockside reporting</dt><dd>Bluetooth Low Energy · Raspberry Pi</dd>
+          </dl>
+        </div>
+        <div class="description">
+          <p>I maintain a fleet of ePropulsion electric outboards. When a boat comes back with a damaged propeller, we often have no record of when it struck something.</p>
+          <p>I’m developing a sensor that mounts on the outboard and logs unusual vibrations during a trip. Back at the dock, it will send a timestamped report to help the team decide which motors to inspect first.</p>
+          <p>My first test is to measure how vibration changes with motor speed and load on healthy outboards. That baseline will help me distinguish everyday changes from possible impacts.</p>
+        </div>
+      </article>
+    </section>
   </main>
   <footer><span>Jason Reiber · London, UK</span><nav aria-label="Contact"><a href="https://github.com/Jreiber1029">GitHub</a><a href="https://www.linkedin.com/in/jason-reiber-997223199/">Contact on LinkedIn</a><a href="#top">Back to top ↑</a></nav></footer>
   <dialog aria-labelledby="gallery-title" id="gallery">
