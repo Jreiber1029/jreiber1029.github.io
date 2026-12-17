@@ -3,54 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected Design and Technology projects by Jason Reiber. Local AI storytelling, bioreactors, environmental sensing, TinyML and wearable safety systems.">
+  <meta name="description" content="Embedded AI and hardware projects by Jason Reiber, including an offline AI toolbox and a wearable air quality monitor.">
+  <link rel="canonical" href="https://jreiber1029.github.io/">
+  <meta property="og:title" content="Jason Reiber — Embedded Systems &amp; Edge AI">
+  <meta property="og:description" content="Embedded AI and hardware projects by Jason Reiber, including an offline AI toolbox and a wearable air quality monitor.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jreiber1029.github.io/">
+  <meta property="og:image" content="https://jreiber1029.github.io/images/koma-side-studio.webp">
+  <meta property="og:image:alt" content="KOMA, a handmade AI toolbox illuminated in blue and amber.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
-  <title>Jason Reiber — Projects</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="projects.js?v=ppes-current-20261211" defer></script>
+  <title>Jason Reiber — Embedded Systems &amp; Edge AI</title>
+  <link rel="stylesheet" href="styles.css?v=faire1">
+  <script src="projects.js?v=faire1" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#projects">Skip to projects</a>
   <header>
-    <div><a class="name" href="./">Jason Reiber</a><p class="subtitle">Design and Technology</p></div>
-    <a class="current" href="#projects" aria-current="page">Projects</a>
+    <div><a class="name" href="./">Jason Reiber</a><p class="subtitle">Embedded Systems, Edge AI &amp; Hardware Prototyping</p></div>
+    <nav aria-label="Main"><a href="#projects">Projects</a><a href="https://github.com/Jreiber1029">GitHub</a><a href="https://www.linkedin.com/in/jason-reiber-997223199/">LinkedIn</a></nav>
   </header>
-  <main id="projects">
-    <h1>Selected projects</h1>
+  <main>
+    <p class="intro">I build embedded AI devices for workplace safety and industrial maintenance. My work in marine electrical diagnostics shapes the questions I explore, from how to spot equipment faults to how workers can use AI while keeping control of their data.</p>
+    <h1 id="projects">Selected projects</h1>
     <article id="koma" class="project">
       <div class="photograph">
         <button class="cover" data-project="koma" aria-label="View photographs of KOMA and its construction"><img src="images/koma-side-studio.webp" width="2048" height="1695" alt="Three-quarter side view of KOMA with brown fabric, leather trim and an aluminium handle against blue and amber lighting." fetchpriority="high"></button>
-        <div class="image-caption"><span>1 / 13</span><button class="view" data-project="koma">View progression <span aria-hidden="true">↗</span></button></div>
+        <div class="image-caption"><span>1 / 16</span><button class="view" data-project="koma">View gallery <span aria-hidden="true">↗</span></button></div>
       </div>
-      <h2>KOMA<br>Local AI Toolbox</h2>
-      <div class="description"><p><a href="https://github.com/Jreiber1029/AI-Toolbox" target="_blank" rel="noopener noreferrer">Project documentation on GitHub ↗</a></p><p>What started as a solution to a practical problem became something much more. KOMA began as a vision-language model fine-tuned on construction data, housed in a toolbox alongside an air quality monitor. The aim was to explore whether continuous safety monitoring could run on a portable device with limited computing power.</p><p>Developing the prototype taught me about the constraints of building AI systems and the importance of open-source software and openly available models, including Qwen 3.5 VLM 2B. It also raised a challenge: a construction-specific safety system is difficult to demonstrate meaningfully in an exhibition, while access to construction sites for testing is limited.</p><p>I began using the toolbox itself as a storytelling medium. KOMA now explores a speculative future where access to open AI models is restricted to select people and uses. Its fictional history draws parallels with the concentration of ownership and erosion of privacy on today’s internet, asking what is at stake when people lose the ability to run and adapt AI for themselves.</p><p>The system brings together a custom YOLO26n model, a fine-tuned vision-language model, speech recognition and a custom text-to-speech voice. Its extensive retrieval-augmented knowledge base (RAG) draws on local health and safety legislation and guidance, alongside the history and characters of the speculative world, so KOMA can respond in context.</p><p>At the exhibition, visitors can scan one of two ID cards to start a conversation with KOMA in English or Chinese. In Safety Manager mode, they can show KOMA a scene and ask about what it sees. Its fine-tuned vision-language model draws on the RAG’s local health and safety legislation and guidance to offer context-aware safety advice.</p><p>Work in progress — nearing completion.</p></div>
+      <div class="details">
+        <h2>KOMA - Kit for Offline Maintenance Assistance</h2>
+        <p class="type">Offline AI toolbox</p>
+        <dl><dt>Compute</dt><dd>NVIDIA Jetson Orin Nano Super · 8 GB</dd><dt>Vision</dt><dd>Gemma 4 E2B INT8 · YOLO26</dd><dt>Inference</dt><dd>TensorRT</dd><dt>Retrieval</dt><dd>Local vector database</dd></dl>
+      </div>
+      <div class="description">
+        <p>I built a portable, offline AI assistant to explore how workers could ask questions about their surroundings without sending workplace images or conversations to a cloud service.</p>
+        <p>In the safety prototype, YOLO identifies tools and objects. Gemma interprets the scene and uses relevant passages from a local collection of safety guidance to answer questions. I made the enclosure from stitched fabric, leather and 3D-printed parts.</p>
+        <p>At Maker Faire Shenzhen 2026, I adapted KOMA into a bilingual exhibition guide. Visitors could ask about exhibitors in English or Chinese, with the directory and speech processing running on the toolbox.</p>
+        <p><button class="event" data-project="koma" data-start="1">Maker Faire Shenzhen 2026 photos ↗</button></p><p><a href="https://github.com/Jreiber1029/AI-Toolbox" target="_blank" rel="noopener noreferrer">Project documentation on GitHub ↗</a></p>
+      </div>
     </article>
     <article id="ppes" class="project">
       <div class="photograph">
         <button class="cover" data-project="ppes" aria-label="View photographs of PPES"><img src="images/ppes-current.webp" width="2048" height="1365" alt="Current PPES wearable with tan leather trim, cream fabric and a chest harness." loading="lazy"></button>
         <div class="image-caption"><span>1 / 2</span><button class="view" data-project="ppes">View photographs <span aria-hidden="true">↗</span></button></div>
       </div>
-      <h2>PPES<br>Personal Protection<br>and Exposure System</h2>
-      <div class="description"><p>A wearable prototype designed to give workers greater awareness of their environment. PPES combines air quality sensing with camera-based PPE classification on an Arduino UNO Q.</p><p>When readings cross a threshold, distinct audible alerts and an LED matrix signal the detected hazard. The system checks whether protective equipment is being worn and records sensor readings, exposure events and PPE status for review through a local dashboard.</p><p><a href="https://www.hackster.io/JSONR/ppes-personal-protection-and-exposure-system-43fd14" target="_blank" rel="noopener noreferrer">Full project on Hackster ↗</a></p></div>
-    </article>
-    <article id="bioreactor" class="project">
-      <div class="photograph">
-        <button class="cover" data-project="bioreactor" aria-label="View photographs of the Aerobic Bioreactor Simulator"><img src="images/bioreactor-01.webp" width="1200" height="1800" alt="Aerobic bioreactor simulator in a glass enclosure, with exposed tubing, a humidity and temperature display, and red and green lighting." loading="lazy"></button>
-        <div class="image-caption"><span>1 / 9</span><button class="view" data-project="bioreactor">View photographs <span aria-hidden="true">↗</span></button></div>
+      <div class="details">
+        <h2>PPES – Personal Protection and Exposure System</h2>
+        <p class="type">Wearable exposure monitor</p>
+        <dl><dt>Platform</dt><dd>Arduino UNO Q</dd><dt>Sensor</dt><dd>Sensirion SEN66</dd><dt>Vision</dt><dd>YOLO · PPE detection</dd><dt>Logging</dt><dd>Local dashboard · CSV</dd></dl>
       </div>
-      <h2>Aerobic Bioreactor<br>Simulator</h2>
-      <div class="description"><p>An exploration of decomposition through a constructed environment. The aerobic bioreactor simulator brings organic matter, sensors and exposed electronics together in a glass enclosure, with a display showing temperature and humidity.</p><p>The project is accompanied by <em>Manifesto for Responsible Digestion</em>, an owner's manual for the simulator.</p></div>
+      <div class="description">
+        <p>I built this wearable to help workers notice changes in air quality and review their exposure history. It records particulate levels and gas indices throughout a shift.</p>
+        <p>When a reading crosses a threshold, the device activates its camera to check for protective equipment. Audible prompts and an LED display alert the wearer. Sensor readings and PPE checks stay on the device for review.</p>
+        <p><a href="https://www.hackster.io/JSONR/ppes-personal-protection-and-exposure-system-43fd14" target="_blank" rel="noopener noreferrer">Full project on Hackster ↗</a></p>
+      </div>
     </article>
     <article id="tinyml" class="project">
       <div class="photograph">
         <button class="cover" data-project="tinyml" aria-label="View photographs of Audio DEV C3"><img src="images/tinyml-01.webp" width="1200" height="1800" alt="Audio DEV C3: a compact black and white audio and air quality recorder with an illuminated display, push buttons and a metal toggle switch." loading="lazy"></button>
         <div class="image-caption"><span>1 / 4</span><button class="view" data-project="tinyml">View photographs <span aria-hidden="true">↗</span></button></div>
       </div>
-      <h2>Audio DEV C3<br>TinyML Audio +<br>Air Quality Recorder</h2>
-      <div class="description"><p>A portable recorder for building TinyML training datasets from workplace sounds and air quality. Built around an ESP32-C3, it pairs microphone recordings with measurements from a SEN66 environmental sensor.</p><p>Physical buttons let the user label activities such as drilling, sanding and grinding, then record audio alone or alongside environmental readings. The device works offline, saving timestamped WAV audio and Edge Impulse-compatible CSV data to a microSD card for training models to recognise hazardous workplace conditions.</p><p><a href="https://github.com/Jreiber1029/AUDIO-DEV-c3" target="_blank" rel="noopener noreferrer">Project documentation on GitHub ↗</a></p></div>
+      <div class="details">
+        <h2>Audio DEV C3</h2>
+        <p class="type">TinyML data recorder</p>
+        <dl><dt>Controller</dt><dd>ESP32-C3</dd><dt>Inputs</dt><dd>Microphone · SEN66</dd><dt>Storage</dt><dd>microSD · WAV and CSV</dd></dl>
+      </div>
+      <div class="description">
+        <p>I built a portable recorder to collect labelled training data for TinyML models. Physical buttons let me label activities such as drilling, sanding and grinding as I record them.</p>
+        <p>The recorder saves timestamped audio and air quality readings to a microSD card. I can import the CSV files into Edge Impulse and compare changes in air quality with the sounds of different tools.</p>
+        <p><a href="https://github.com/Jreiber1029/AUDIO-DEV-c3" target="_blank" rel="noopener noreferrer">Project documentation on GitHub ↗</a></p>
+      </div>
+    </article>
+    <article id="bioreactor" class="project">
+      <div class="photograph">
+        <button class="cover" data-project="bioreactor" aria-label="View photographs of the Aerobic Bioreactor Simulator"><img src="images/bioreactor-01.webp" width="1200" height="1800" alt="Aerobic bioreactor simulator in a glass enclosure, with exposed tubing, a humidity and temperature display, and red and green lighting." loading="lazy"></button>
+        <div class="image-caption"><span>1 / 9</span><button class="view" data-project="bioreactor">View photographs <span aria-hidden="true">↗</span></button></div>
+      </div>
+      <div class="details">
+        <h2>Aerobic Bioreactor Simulator</h2>
+        <p class="type">Environmental sensing</p>
+        <dl><dt>Measurements</dt><dd>Temperature · Humidity</dd><dt>Enclosure</dt><dd>Glass · exposed electronics</dd></dl>
+      </div>
+      <div class="description">
+        <p>I built a glass enclosure to make the conditions surrounding decomposition visible. A digital display shows temperature and humidity alongside the organic material, sensors and tubing.</p>
+        <p>I also wrote <em>Manifesto for Responsible Digestion</em>, an owner’s manual for the simulator.</p>
+        
+      </div>
     </article>
   </main>
-  <footer><span>Jason Reiber</span><a href="#projects">Back to top ↑</a></footer>
+  <footer><span>Jason Reiber · London, UK</span><nav aria-label="Contact"><a href="https://github.com/Jreiber1029">GitHub</a><a href="https://www.linkedin.com/in/jason-reiber-997223199/">Contact on LinkedIn</a><a href="#top">Back to top ↑</a></nav></footer>
   <dialog aria-labelledby="gallery-title" id="gallery">
     <div class="gallery-head"><h2 id="gallery-title"></h2><button id="close-gallery" aria-label="Close photographs">Close ×</button></div>
     <div class="gallery-stage"><button id="previous" aria-label="Previous photograph">←</button><img id="gallery-image" alt=""><button id="next" aria-label="Next photograph">→</button></div>

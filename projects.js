@@ -1,5 +1,5 @@
 const projects = {
-  koma: {"title":"KOMA — Local AI Toolbox","images":[["koma-side-studio","Three-quarter side view of KOMA with brown fabric, leather trim and an aluminium handle against blue and amber lighting.","KOMA — side view"],["koma-front-studio","Front view of KOMA under blue and amber lighting, showing the camera and four tool pockets.","KOMA — front view"],["koma-front-white","Front view of KOMA against a white background.","KOMA — front view on white"],["koma-01","KOMA toolbox with brown fabric, tan leather edging, an aluminium handle and a printed electronics base.","Latest assembled prototype"],["koma-02","Early fabric mock-up with chalk markings for the pockets and camera position.","Planning the fabric body"],["koma-03","Rigid end panels and cream lining during construction.","Building the supporting structure"],["koma-04","Cream lining fitted around the aluminium handle and textured grip.","Fitting the lining and handle"],["koma-05","Jetson board, camera ribbon and power bank positioned in an early printed enclosure, beside a Jabra speaker.","Testing the electronics layout"],["koma-06","Brown pocketed fabric body fitted to the printed base, with the camera outside its housing position.","Bringing fabric and electronics together"],["koma-07","Underside mounting frame and fasteners connecting the fabric body to the electronics enclosure.","Joining the body to the base"],["koma-08","Camera fitted to the front of the toolbox, with clips holding the leather edging in place.","Positioning the camera and leather trim"],["koma-09","Assembled toolbox on the workbench during stitching and final fitting.","Stitching and finishing"],["koma-10","Opened toolbox showing the Jetson board, cooling fan and Jabra speaker in the removable base.","Inside the current prototype"]]},
+  koma: {"title":"KOMA - Kit for Offline Maintenance Assistance","images":[["koma-side-studio","Three-quarter side view of KOMA with brown fabric, leather trim and an aluminium handle against blue and amber lighting.","KOMA — side view"],["faire-demo.jpg","Jason explaining KOMA to a visitor at booth D06.","Maker Faire Shenzhen 2026 — Demonstrating KOMA"],["faire-booth.jpg","Visitors talking with Jason beside the toolbox at the exhibition.","Maker Faire Shenzhen 2026 — At the booth"],["faire-group.jpg","Jason and two fellow exhibitors behind KOMA and the wearable prototype.","Maker Faire Shenzhen 2026 — Booth D06"],["koma-front-studio","Front view of KOMA under blue and amber lighting, showing the camera and four tool pockets.","KOMA — front view"],["koma-front-white","Front view of KOMA against a white background.","KOMA — front view on white"],["koma-01","KOMA toolbox with brown fabric, tan leather edging, an aluminium handle and a printed electronics base.","Latest assembled prototype"],["koma-02","Early fabric mock-up with chalk markings for the pockets and camera position.","Planning the fabric body"],["koma-03","Rigid end panels and cream lining during construction.","Building the supporting structure"],["koma-04","Cream lining fitted around the aluminium handle and textured grip.","Fitting the lining and handle"],["koma-05","Jetson board, camera ribbon and power bank positioned in an early printed enclosure, beside a Jabra speaker.","Testing the electronics layout"],["koma-06","Brown pocketed fabric body fitted to the printed base, with the camera outside its housing position.","Bringing fabric and electronics together"],["koma-07","Underside mounting frame and fasteners connecting the fabric body to the electronics enclosure.","Joining the body to the base"],["koma-08","Camera fitted to the front of the toolbox, with clips holding the leather edging in place.","Positioning the camera and leather trim"],["koma-09","Assembled toolbox on the workbench during stitching and final fitting.","Stitching and finishing"],["koma-10","Opened toolbox showing the Jetson board, cooling fan and Jabra speaker in the removable base.","Inside the current prototype"]]},
   bioreactor: {
     title: 'Aerobic Bioreactor Simulator',
     images: [
@@ -37,13 +37,17 @@ const thumbnails = document.querySelector('#thumbnails');
 let selectedProject;
 let imageIndex = 0;
 
+function imageURL(file, thumbnail = false) {
+  return 'images/' + (file.endsWith('.jpg') ? file : file + (thumbnail ? '-thumb.webp' : '.webp'));
+}
+
 function showImage(index) {
   imageIndex = (index + selectedProject.images.length) % selectedProject.images.length;
   const [file, alt, caption] = selectedProject.images[imageIndex];
   const captionElement = document.querySelector("#gallery-caption");
   captionElement.textContent = caption || "";
   captionElement.hidden = !caption;
-  mainImage.src = `images/${file}.webp`;
+  mainImage.src = imageURL(file);
   mainImage.alt = alt;
   document.querySelector('#gallery-count').textContent = `${imageIndex + 1} / ${selectedProject.images.length}`;
   const singleImage = selectedProject.images.length === 1;
@@ -62,13 +66,13 @@ document.querySelectorAll('[data-project]').forEach(button => {
       thumb.className = 'thumbnail';
       thumb.setAttribute('aria-label', `View photograph ${index + 1}`);
       const image = document.createElement('img');
-      image.src = `images/${file}-thumb.webp`;
+      image.src = imageURL(file, true);
       image.alt = '';
       thumb.append(image);
       thumb.addEventListener('click', () => showImage(index));
       return thumb;
     }));
-    showImage(0);
+    showImage(Number(button.dataset.start || 0));
     gallery.showModal();
   });
 });
